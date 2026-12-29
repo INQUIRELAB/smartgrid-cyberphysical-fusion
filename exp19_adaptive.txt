@@ -1,0 +1,8 @@
+EXP19: adaptive feature-space attacks on dataset 1, eps=0.1, 112 queries/window, 5 seeds
+clean                      mean=0.957  95% CI [0.948, 0.966]  range [0.951, 0.966]
+adaptive                   mean=0.706  95% CI [0.686, 0.725]  range [0.685, 0.721]
+adaptive_defended          mean=0.777  95% CI [0.754, 0.800]  range [0.751, 0.795]
+adaptive_defended_clean    mean=0.956  95% CI [0.953, 0.960]  range [0.953, 0.961]
+adaptive_joint             mean=0.418  95% CI [0.374, 0.463]  range [0.398, 0.482]
+adaptive_joint_defended    mean=0.559  95% CI [0.476, 0.642]  range [0.493, 0.661]
+adaptive_joint_defended_clean mean=0.958  95% CI [0.948, 0.968]  range [0.948, 0.966]

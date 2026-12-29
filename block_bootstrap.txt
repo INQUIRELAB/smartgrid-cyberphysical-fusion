@@ -1,0 +1,6 @@
+BLOCK BOOTSTRAP 95% INTERVALS, macro-F1 on the 75/25 chronological hold-out (dataset 1)
+2000 resamples per cell; blocks drawn within each class in time order
+
+physical-only  point=0.601  L= 1: [0.555, 0.649]  L=10: [0.555, 0.634]  L=20: [0.555, 0.634]  L=40: [0.585, 0.630]
+cyber-only     point=0.775  L= 1: [0.737, 0.815]  L=10: [0.720, 0.831]  L=20: [0.724, 0.832]  L=40: [0.764, 0.816]
+fusion         point=0.799  L= 1: [0.759, 0.840]  L=10: [0.749, 0.851]  L=20: [0.752, 0.857]  L=40: [0.802, 0.849]

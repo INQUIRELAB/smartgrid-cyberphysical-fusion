@@ -1,0 +1,19 @@
+EXP18: baselines on the exp16 streams (IEEE 14-bus AC, independent histories)
+K=12, robust-PCA rank=8, Kalman q,r=5.32e-05,5.32e-03; thresholds on 480 calibration streams, 5% target
+detection probability
+detector     FAR(test) [95% CI]       0.5   0.25    0.1   0.05   0.02
+holt         0.070 [0.049,0.099]    1.00   1.00   1.00   0.68   0.08
+kalman       0.058 [0.039,0.085]    1.00   1.00   1.00   0.54   0.04
+fase         0.045 [0.029,0.070]    1.00   1.00   1.00   1.00   0.16
+pca          0.085 [0.061,0.116]    1.00   1.00   1.00   1.00   1.00
+hotelling    0.033 [0.019,0.055]    1.00   1.00   1.00   0.64   0.18
+rpca         0.050 [0.033,0.076]    1.00   1.00   1.00   1.00   0.46
+graph        0.133 [0.103,0.169]    1.00   1.00   1.00   0.96   0.18
+AUC (threshold-free)
+holt                                 1.00   1.00   1.00   0.89   0.54
+kalman                               1.00   1.00   1.00   0.84   0.49
+fase                                 1.00   1.00   1.00   1.00   0.65
+pca                                  1.00   1.00   1.00   1.00   1.00
+hotelling                            1.00   1.00   1.00   0.95   0.60
+rpca                                 1.00   1.00   1.00   1.00   0.92
+graph                                1.00   1.00   1.00   0.98   0.60

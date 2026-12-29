@@ -1,0 +1,29 @@
+EXP17: demand shift, independent histories; cells are temporal / manifold / fused
+
+A nominal-only detector (K=12)
+  demand 0.8: benign FAR 0.00 / 0.08 / 0.06
+     ramp 0.10: detect 1.00 / 1.00 / 1.00   median delay 4 / 7 / 4
+     ramp 0.05: detect 0.82 / 1.00 / 1.00   median delay 7 / 10 / 9
+     ramp 0.02: detect 0.04 / 1.00 / 1.00   median delay 18 / 19 / 19
+  demand 1.0: benign FAR 0.05 / 0.03 / 0.03
+     ramp 0.10: detect 1.00 / 1.00 / 1.00   median delay 4 / 6 / 4
+     ramp 0.05: detect 0.76 / 1.00 / 1.00   median delay 7 / 9 / 9
+     ramp 0.02: detect 0.10 / 1.00 / 1.00   median delay 9 / 16 / 16
+  demand 1.2: benign FAR 0.21 / 0.59 / 0.62
+     ramp 0.10: detect 1.00 / 1.00 / 1.00   median delay 4 / 5 / 4
+     ramp 0.05: detect 0.78 / 1.00 / 1.00   median delay 6 / 7 / 7
+     ramp 0.02: detect 0.44 / 1.00 / 1.00   median delay 9 / 10 / 10
+
+B mixed-load detector (K=2)
+  demand 0.8: benign FAR 0.00 / 0.00 / 0.00
+     ramp 0.10: detect 1.00 / 0.32 / 1.00   median delay 5 / 21 / 6
+     ramp 0.05: detect 0.40 / 0.00 / 0.18   median delay 8 / - / 10
+     ramp 0.02: detect 0.00 / 0.00 / 0.00   median delay - / - / -
+  demand 1.0: benign FAR 0.01 / 0.05 / 0.01
+     ramp 0.10: detect 1.00 / 0.62 / 1.00   median delay 5 / 21 / 5
+     ramp 0.05: detect 0.40 / 0.10 / 0.28   median delay 8 / 23 / 9
+     ramp 0.02: detect 0.00 / 0.04 / 0.02   median delay - / 18 / 13
+  demand 1.2: benign FAR 0.06 / 0.15 / 0.12
+     ramp 0.10: detect 0.98 / 0.90 / 1.00   median delay 5 / 20 / 5
+     ramp 0.05: detect 0.64 / 0.32 / 0.62   median delay 8 / 20 / 9
+     ramp 0.02: detect 0.10 / 0.12 / 0.10   median delay 6 / 18 / 18

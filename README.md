@@ -1,6 +1,4 @@
-# 📌 Interpretable Cyber-Physical Attack Detection in Smart Grids
-
-## A Leakage-Controlled Multi-Testbed Evaluation of Fusion, Robustness, and Observability Limits
+# 📌 Interpretable Cyber-Physical Attack Detection in Smart Grids under Temporal, Adversarial and Observability Constraints
 
 ## 👥 Authors
 
@@ -19,7 +17,7 @@
 
 ## 📄 Abstract
 
-Cyber-physical smart-grid detectors are typically treated as black boxes and validated exclusively on clean, temporally shuffled datasets, which risk overly optimistic performance claims. This work presents a multi-testbed evaluation study built around an interpretable, time-windowed fusion Random Forest, adopting the pessimistic result whenever evaluation protocols disagree. (i) On a public paired cyber-physical dataset, shuffled cross-validation is optimistic: macro-F1 falls from 0.96 to 0.88 ± 0.06 under rolling-origin temporal evaluation. A topology-free graph convolutional network (GCN) serving as a control confirms that this lightweight model is competitive on these splits. (ii) The adaptive and adaptive-joint feature-space attacks, which are infeasible as realistic grid manipulations, degrade macro-F1 to 0.67 and 0.34 respectively. Adversarial training and randomized smoothing partially restore performance, and a physics-constrained evolution-strategy evasion on the IEEE 14-Bus testbed shows the same vulnerability pattern. (iii) On real IEC-104 traffic, the cyber view reliably catches structural attacks (recall of 0.87 to 0.98) but largely fails on semantic value manipulation (recall of 0.11 to 0.35). An observability taxonomy on the IEEE 14-Bus system reveals that stealthy false data injection defeats all three observation views. (iv) On a full AC weighted least-squares state-estimation testbed, a forecasting-aided temporal test is evaded by slow ramps precisely where a rate-invariant physics-manifold test sustains detection at a common 5% false-alarm target. A full end-to-end evaluation on IEEE 118-Bus confirms the ordering but bounds its strength: the manifold test detects every trial down to 0.05°/step and 0.48 at 0.02°/step, against 0.14 for the temporal test.
+Machine-learning detectors for cyber-physical attacks on smart grids are usually evaluated on clean, temporally shuffled data, which can overstate their reliability. We study how far such claims hold, using an interpretable, time-windowed Random Forest that fuses network and physical measurements, and we report the pessimistic result wherever evaluation protocols disagree. Experiments span a public paired cyber-physical dataset, real substation control traffic and the IEEE 14-bus and 118-bus test systems. On the paired dataset, the macro-averaged F1 score falls from 0.96 under shuffled cross-validation to 0.88 ± 0.06 under rolling-origin temporal evaluation, and every model family tested shows the same inflation. On random splits, feature-space adaptive attacks reduce the score to 0.71 and 0.42, and a physically feasible evasion on the 14-bus system lowers false data injection recall to 0.31 under limited observability; adversarial training restores it only partly. On real control traffic, network features detect structural attacks (recall 0.87 to 0.98) but largely miss manipulated values (recall 0.11 to 0.35). Stealthy false data injection evades every snapshot view, and slow ramps defeat a forecasting-aided temporal test. Two spatial tests, distance from a benign subspace and prediction from neighboring buses, restore much of this detection. At 0.02 degrees per step on the 118-bus system they detect 48% and 98% of attacks, against 14% for the temporal test, but both raise frequent false alarms when demand rises by 20%. Detectability therefore depends on which quantities a detector observes, and time-ordered evaluation should precede the deployment of AI-based grid security.
 
 ## 🗂️ Repository Contents
 
@@ -43,7 +41,34 @@ Cyber-physical smart-grid detectors are typically treated as black boxes and val
 | `exp6b_ksweep.py` | Manifold-dimension sensitivity sweep |
 | `exp7c_ieee118_full.py` | Full end-to-end IEEE 118-Bus validation (resumable) |
 | `exp9_manifold_attacker.py` | Manifold-aligned attacker bound |
-| `regen_all_figs.py` | Regenerates every paper figure from the files in `results/` |
+| `regen_all_figs.py` | Regenerates the figures of the first version from the files in `results/` |
+
+### Added for the revised article
+
+| Script | Result in the paper |
+|---|---|
+| `exp11_ablation_temporal.py` | Physical, cyber and fusion views under all protocols (Table 3) |
+| `exp12_low_fpr_operating_points.py` | IEC-104 operating points at low false-positive rates |
+| `exp13_block_bootstrap.py`, `exp13b_paired_difference.py` | Block-bootstrap intervals on the chronological hold-out |
+| `exp14_failure_confidence.py` | Confidence of errors and missed attacks |
+| `exp16_manifold_independent.py`, `exp16b_K_sensitivity.py` | Slow ramps with independent load histories; sweep over K. **Run `exp16` first**: later scripts reuse its cached streams |
+| `exp17_mixed_load.py`, `exp17b_fixed_k.py` | Demand at 0.8, 1.0 and 1.2 times nominal |
+| `exp18_baselines.py` | Temporal, subspace and topology-aware baselines |
+| `exp19_adaptive_attacks.py`, `exp24_robustness_seeds.py` | Feature-space attacks and smoothing over five seeds (Table 4) |
+| `exp20_noise_floor_K.py` | A noise-based rule for K (did not give a usable value) |
+| `exp21_dc_perunit_check.py`, `exp21b_full_observability.py` | IEEE 14-Bus DC studies with reactances in per unit |
+| `exp22_target_bus.py`, `exp23_neighbor_target_bus.py` | Slow ramps on every bus; manifold test and neighbor prediction |
+| `exp25_static_bdd_large.py` | Bad-data tests on 2,000 benign and 2,000 attacked snapshots (Table 7) |
+| `baseline_comparison/baseline.py`, `baseline_comparison/compare.py` | Ten monitors on the same estimated states (Section 5.5, Table 10). Run after `exp16`, `exp17` and `exp7c` |
+| `attack_footprint.py` | Number of measurements each injection changes |
+| `revision_figures.py` | New figures of the revised article |
+
+### Corrections to the first version
+
+- **Units.** `exp3_run.py`, `exp3b_testbed2_ci.py`, `exp4_semantic_fusion.py` and `exp4b_taxonomy_ci.py` use branch reactances in ohms. `exp21_dc_perunit_check.py` runs them with per-unit values, and the article reports those results (`results/exp21/`). `exp3c_seed_errorbars.py` and its results use the original units and are kept for comparison only.
+- **Bus numbering.** The code index 3 is bus 4 in IEEE numbering.
+- **Load histories.** `exp6_submission.py` fits, calibrates and tests on one load history. `exp16_manifold_independent.py` replaces it.
+- **Robustness values.** `regen_robustness_spectrum.py` holds typed values that could not be reproduced. `exp19` and `exp24` replace them.
 
 Scripts kept for reference only: `exp5_submission.py` (withdrawn ramp curves), `exp7_ieee118.py`, `exp7_bench.py` and `exp7b_ieee118_partial.py` (superseded by `exp7c_ieee118_full.py`).
 
@@ -64,8 +89,8 @@ The datasets are not redistributed here.
 ## 🔁 Reproducibility Notes
 
 - Random seeds are fixed in every script (seed 42 unless stated otherwise).
-- Detector thresholds are calibrated on independent benign streams to a common 5% false-alarm target. On IEEE 14-Bus the rates measured on 400 held-out benign streams are 4.5%, 5.3% and 5.0% (temporal, manifold, fused).
-- The benign manifold is fitted on **estimated** states, the output an operator actually observes, and its dimension is selected by cross-validation on benign streams only: K = 6 on IEEE 14-Bus and K = 8 on IEEE 118-Bus.
+- Detector thresholds target a 5% false-alarm rate per benign stream. On IEEE 14-Bus with independent load histories, the rates measured on 400 test streams are 5.8%, 8.5% and 10.0% (temporal, manifold, fused).
+- The benign manifold is fitted on **estimated** states. Its dimension is selected on benign streams only: K = 12 on IEEE 14-Bus and K = 8 on IEEE 118-Bus. This rule is unstable, so the article reports the full sweep over K.
 - All numerical outputs used by the figures are in `results/`.
 
 ## 📝 License

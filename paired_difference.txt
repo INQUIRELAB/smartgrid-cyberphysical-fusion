@@ -1,0 +1,5 @@
+PAIRED BLOCK BOOTSTRAP, difference in macro-F1 on the 75/25 chronological hold-out (dataset 1)
+2000 resamples; both views scored on the same resampled windows
+
+fusion minus cyber-only: point=+0.025  L= 1: [-0.020, +0.068] share>0=0.866  L=10: [-0.005, +0.056] share>0=0.945  L=20: [-0.005, +0.052] share>0=0.950
+fusion minus physical-only: point=+0.198  L= 1: [+0.152, +0.244] share>0=1.000  L=10: [+0.165, +0.249] share>0=1.000  L=20: [+0.174, +0.252] share>0=1.000

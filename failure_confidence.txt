@@ -1,0 +1,31 @@
+(a) DATASET 1, fusion Random Forest
+  shuffled 5-fold: windows=1529 errors=68 | mean kappa correct=0.934 errors=0.650 | errors in abstained 20%: 59/68 (87%) | errors with kappa>=0.9: 8
+  75/25 hold-out : windows=381 errors=75 | mean kappa correct=0.892 errors=0.684 | errors in abstained 20%: 36/75 (48%) | errors with kappa>=0.9: 21
+  hold-out error pairs (true -> predicted):
+    backdoor     -> benign        13   mean kappa 0.55
+    backdoor     -> bruteforce     5   mean kappa 0.57
+    benign       -> backdoor      11   mean kappa 0.95
+    benign       -> bruteforce     5   mean kappa 0.78
+    benign       -> fdi            3   mean kappa 0.40
+    bruteforce   -> benign         3   mean kappa 0.94
+    bruteforce   -> fdi            3   mean kappa 0.33
+    bruteforce   -> ransomware     3   mean kappa 0.37
+    fdi          -> bruteforce     1   mean kappa 0.53
+    ransomware   -> benign         1   mean kappa 0.70
+    ransomware   -> reverseshell  12   mean kappa 0.69
+    reverseshell -> benign         1   mean kappa 0.35
+    reverseshell -> ransomware    14   mean kappa 0.78
+  hold-out errors with kappa>=0.9: 21  e.g. benign bin 3356935333 -> backdoor (1.00); benign bin 3356935303 -> backdoor (1.00); benign bin 3356935253 -> backdoor (0.99); reverseshell bin 3356984396 -> ransomware (0.99); benign bin 3356935263 -> backdoor (0.99)
+
+(b) IEEE 14-BUS TAXONOMY, seed 0; threshold at 5% benign false-positive rate on calibration split
+  Cyber   : stealthy recall 0.06; missed stealthy windows mean P(attack)=0.66, mean kappa=0.66, in abstained 20%: 28% | benign mean P(attack)=0.68
+  Physics : stealthy recall 0.04; missed stealthy windows mean P(attack)=0.65, mean kappa=0.66, in abstained 20%: 28% | benign mean P(attack)=0.66
+  Fusion  : stealthy recall 0.04; missed stealthy windows mean P(attack)=0.50, mean kappa=0.58, in abstained 20%: 40% | benign mean P(attack)=0.51
+
+(c) REAL IEC-104 TRAFFIC, 5-fold out-of-fold, decision 0.5
+  abstention threshold (20% lowest confidence): kappa<0.64
+  report_block : missed 1, mean P(attack)=0.20, in abstained 20%: 0/1 (0%), confidently benign (P<=0.1): 0
+  replay       : missed 14, mean P(attack)=0.36, in abstained 20%: 3/14 (21%), confidently benign (P<=0.1): 0
+  mitm         : missed 134, mean P(attack)=0.33, in abstained 20%: 4/134 (3%), confidently benign (P<=0.1): 9
+  masquerade   : missed 100, mean P(attack)=0.33, in abstained 20%: 5/100 (5%), confidently benign (P<=0.1): 8
+  value_change : missed 100, mean P(attack)=0.34, in abstained 20%: 3/100 (3%), confidently benign (P<=0.1): 3
